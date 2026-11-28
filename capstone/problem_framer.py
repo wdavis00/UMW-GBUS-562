@@ -18,8 +18,8 @@ Usage (from the repository root):
 
 Files outside the repository, in the folder above it:
     API-Key.txt or APIKey.txt               the API key, read at run time, never printed or written
-    Week8/Mitre/framer-guidance.txt         framing guidance for the Framer
-    Week8/Mitre/reviewer-criteria.txt       quality guidance for the Independent Review
+    MITRE-guidance/framer-guidance.txt      framing guidance for the Framer (see capstone/mitre-sources.md)
+    MITRE-guidance/reviewer-criteria.txt    quality guidance for the Independent Review
     Week8/capstone-runs/run-log.jsonl       provisional diagnostic log
 
 Every request the tool handles is also recorded in capstone/runs/log.jsonl (see request_log.py).
@@ -64,8 +64,8 @@ PRODUCTION_RECOVERY = RECOVERY_FILE  # stays fixed when a test changes RECOVERY_
 PROMPT_FILES = {"framer": HERE / "prompts" / "framer.txt", "reviewer": HERE / "prompts" / "reviewer.txt"}
 END_PROMPT = HERE / "prompts" / "framer-end.txt"  # added to the Framer prompt for the one call at /end
 GUIDANCE_FILES = {
-    "framer": COURSE_DIR / "Week8" / "Mitre" / "framer-guidance.txt",
-    "reviewer": COURSE_DIR / "Week8" / "Mitre" / "reviewer-criteria.txt",
+    "framer": COURSE_DIR / "MITRE-guidance" / "framer-guidance.txt",
+    "reviewer": COURSE_DIR / "MITRE-guidance" / "reviewer-criteria.txt",
 }
 
 # How a Reviewer finding is shown. The Framer's context leaves these out (see without_findings).

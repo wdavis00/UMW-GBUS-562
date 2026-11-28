@@ -24,10 +24,10 @@ Check the current terms at the source before any use beyond running this tool fo
 
 ## Files the tool needs
 
-The tool reads two plain UTF-8 text files from a `Week8/Mitre` folder inside the folder that contains this repository (the same folder that holds the API key file):
+The tool reads two plain UTF-8 text files from a `MITRE-guidance` folder in the folder that contains this repository (the same folder that holds the API key file). They are local files that you supply. They are not part of this repository:
 
-- `Week8/Mitre/framer-guidance.txt`, used by the Framer
-- `Week8/Mitre/reviewer-criteria.txt`, used by the Independent Review
+- `MITRE-guidance/framer-guidance.txt`, used by the Framer
+- `MITRE-guidance/reviewer-criteria.txt`, used by the Independent Review
 
 Each file holds text taken word for word from the sources above, which the tool inserts unchanged into its prompts. Lines that start with `#` are notes and are ignored. If `framer-guidance.txt` is missing or empty, each turn stops with a clear error before any model call. If `reviewer-criteria.txt` is missing or empty, framing still works, but the report says the Independent Review could not be produced.
 
