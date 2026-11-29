@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Framing</title>
+<style>
+  :root { --ink: #1f2933; --muted: #5f6b76; --line: #d9dee3; --you: #e8f0fe; --framer: #f4f5f7; --accent: #1a5fb4; --warn: #fff4e5; --error: #fdecea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .notice { padding: 10px 14px; border-radius: 8px; margin: 10px 0; background: #eef6ee; white-space: pre-wrap; }
+  .notice.warn { background: var(--warn); } .notice.error { background: var(--error); }
+  .chat { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .msg { max-width: 88%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg .who { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .msg.you { align-self: flex-end; background: var(--you); }
+  .msg.framer { align-self: flex-start; background: var(--framer); }
+  .msg.hint { align-self: flex-start; background: none; border: 1px dashed var(--line); color: var(--muted); }
+  textarea { width: 100%; min-height: 9rem; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  .help { color: var(--muted); font-size: .85rem; margin: 4px 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  button, a.button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+  button.primary, a.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .panel { border: 2px solid var(--accent); border-radius: 12px; padding: 16px 18px; margin: 20px 0; background: #fbfcff; }
+  .panel .view { white-space: pre-wrap; margin: 0 0 12px; }
+  .question { font-weight: 600; font-size: 1.05rem; }
+  .choice { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  .choice p { margin: 6px 0 0; color: var(--muted); white-space: pre-wrap; }
+  .status { font-weight: 700; font-size: 1.1rem; margin: 8px 0 2px; }
+  .report { border: 1px solid var(--line); border-radius: 12px; padding: 6px 22px 14px; margin: 16px 0; }
+  .report h1 { font-size: 1.35rem; } .report h2 { font-size: 1.15rem; margin-top: 1.4em; }
+  .report hr.review-divider { border: 0; border-top: 3px double var(--line); margin: 28px 0 0; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin: 16px 0; background: #fafbfc; }
+  .busy { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--framer); margin: 12px 0; }
+  .spinner { width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Problem Framing</h1>
+  <p class="sub">Work through a concern, idea or proposed solution, one question at a time.</p>
+  <div id="app"></div>
+</main>
+<script>
+"use strict";
+let state = null, busy = "", draft = "";
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "onclick") node.onclick = v; else if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c) node.append(c);
+  return node;
+}
+function button(label, onclick, primary = false, disabled = false) {
+  const b = el("button", { type: "button", class: primary ? "primary" : "" }, label);
+  b.onclick = onclick; b.disabled = disabled || Boolean(busy); return b;
+}
+
+async function call(action, params = {}, label = "Working...") {
+  if (busy) return;
+  busy = label; render();
+  let error = "";
+  try {
+    const r = await fetch("/api/" + action, {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Framer": "1" },
+      body: JSON.stringify({ version: state ? state.version : null, ...params }),
+    });
+    const data = await r.json();
+    state = data.state; error = data.error || "";
+  } catch (e) {
+    error = "The tool is not responding. Check that it is still running in its terminal window, then reload this page.";
+  }
+  busy = "";
+  if (error && state) state.notices = [...(state.notices || []), { kind: "error", text: error }];
+  if (!error && action === "send") draft = "";
+  render();
+  return !error;
+}
+
+function conversation() {
+  const chat = el("div", { class: "chat" });
+  if (!state.conversation.length) chat.append(el("div", { class: "msg hint", text: state.opening }));
+  for (const m of state.conversation) {
+    chat.append(el("div", { class: "msg " + m.who }, el("span", { class: "who", text: m.who === "you" ? "You" : "Framer" }), m.text));
+  }
+  return chat;
+}
+
+function framing(app) {
+  app.append(conversation());
+  const box = el("textarea", { id: "message", placeholder: state.conversation.length ? "Your reply" : state.opening, "aria-label": "Your message" });
+  box.value = draft; box.disabled = Boolean(busy);
+  box.oninput = () => { draft = box.value; };
+  const send = () => { if (box.value.trim()) call("send", { message: box.value }, "Working on a reply..."); };
+  box.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } };
+  app.append(box, el("div", { class: "help", text: "Type or paste as much as you like; it is sent as one message. Enter adds a new line. Ctrl+Enter (or Cmd+Enter) sends." }));
+  app.append(el("div", { class: "row" },
+    button("Send", send, true),
+    button("See where things stand", () => call("end", {}, "Putting together where things stand..."), false, !state.can_end),
+    button("Leave for now", () => call("leave", {}, "Leaving..."))));
+  if (!busy) setTimeout(() => box.focus(), 0);
+}
+
+function checkpoint(app) {
+  app.append(conversation());
+  const c = state.checkpoint;
+  const panel = el("div", { class: "panel" }, el("div", { class: "view", text: c.view }), el("div", { class: "question", text: c.question }));
+  const save = (choice) => call("choose", { choice }, "Saving, then writing the Independent Review...");
+  if (c.can_confirm) panel.append(el("div", { class: "choice" }, button("Looks right: confirm", () => save("confirm"), true), el("p", { text: c.confirm_meaning })));
+  else panel.append(el("div", { class: "choice" }, el("p", { text: c.no_confirm })));
+  panel.append(el("div", { class: "choice" }, button("Save as a draft (not confirmed)", () => save("pause")), el("p", { text: c.draft_meaning })));
+  panel.append(el("div", { class: "choice" }, button("Keep refining", () => call("choose", { choice: "continue" }, "Returning to the conversation...")), el("p", { text: c.continue_meaning })));
+  app.append(panel);
+}
+
+function done(app) {
+  const d = state.done;
+  app.append(el("div", { class: "status", text: d.status }), el("div", { class: "help", text: "Saved in " + d.saved_in }));
+  const report = el("article", { class: "report" }); report.innerHTML = d.report_html;  // escaped by the server
+  app.append(el("div", { class: "row" }, el("a", { class: "button primary", href: "/download/report", download: "problem-framing-report.md" }, "Download the report (.md)")));
+  app.append(report);
+  const copied = el("span", { class: "help" });
+  const copy = async () => {
+    try { const r = await fetch("/download/state"); await navigator.clipboard.writeText(await r.text()); copied.textContent = "Copied."; }
+    catch (e) { copied.textContent = "Could not copy. Use the download instead."; }
+  };
+  app.append(el("div", { class: "card" },
+    el("h2", { text: "Compact State" }),
+    el("p", { text: "A portable copy of this framing for use with another AI. It keeps what you said, how settled each part is, what is still unknown and the current understanding, so you can give it to an AI as context for follow-on work. It does not include the Independent Review." }),
+    el("div", { class: "row" }, el("a", { class: "button", href: "/download/state", download: "ai-handoff.md" }, "Download the Compact State (.md)"), button("Copy", copy), copied)));
+  app.append(el("div", { class: "row" }, button("Start a new conversation", () => call("open", { fresh: true }, "Starting..."))));
+}
+
+function offer(app) {
+  const o = state.offer;
+  app.append(el("div", { class: "card" },
+    el("p", { text: "You have an unfinished conversation, last saved " + o.updated + ", with " + o.count + " message(s) from you. It begins: “" + o.begins + "...”" }),
+    el("div", { class: "row" },
+      button("Resume", () => call("resume", {}, o.pending ? "Answering your last message..." : "Opening your conversation..."), true),
+      button("Start new", () => { if (confirm("Starting new deletes the unfinished conversation. Delete it?")) call("new", { confirmed: true }, "Starting..."); }),
+      button("Not now", () => call("not_now", {}, "...")))));
+}
+
+function away(app) {
+  app.append(el("div", { class: "row" }, button("Back", () => call("open", {}, "Opening..."))));
+  app.append(el("p", { class: "help", text: "You can close this page." }));
+}
+
+function render() {
+  const app = document.getElementById("app");
+  app.replaceChildren();
+  if (state) for (const n of state.notices || []) app.append(el("div", { class: "notice " + n.kind, text: n.text }));
+  if (busy) app.append(el("div", { class: "busy", role: "status" }, el("div", { class: "spinner" }), el("span", { text: busy })));
+  if (!state) return;
+  ({ offer, away, framing, checkpoint, done }[state.phase] || (() => {}))(app);
+}
+
+call("open", {}, "Starting...");
+</script>
+</body>
+</html>
