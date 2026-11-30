@@ -1,0 +1,23 @@
+{
+  "schema": "week07-prices/1",
+  "synthetic": true,
+  "_note": "SYNTHETIC TEST FIXTURE. Invented models and invented prices chosen for easy arithmetic. Not real pricing for any model.",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "prices": [
+    {
+      "model": "model-a",
+      "input": "1.00",
+      "output": "10.00",
+      "source": "synthetic fixture",
+      "checked": "2026-01-01"
+    },
+    {
+      "model": "model-b",
+      "input": "2.00",
+      "output": "8.00",
+      "source": "synthetic fixture",
+      "checked": "2026-01-01"
+    }
+  ]
+}

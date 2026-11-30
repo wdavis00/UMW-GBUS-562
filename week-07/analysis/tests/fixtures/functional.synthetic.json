@@ -1,0 +1,38 @@
+{
+  "schema": "week07-functional/1",
+  "_note": "SYNTHETIC TEST FIXTURE. Invented judgments for invented sessions. Not capstone evidence.",
+  "results": [
+    {
+      "session_id": "sa1",
+      "acceptable": true,
+      "failures": [
+        {
+          "type": "minor_wording",
+          "material": false,
+          "human_handling": false,
+          "evidence": "fixture line 4"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "session_id": "sa2",
+      "acceptable": false,
+      "failures": [
+        {
+          "type": "solution_in_problem",
+          "material": true,
+          "human_handling": true,
+          "evidence": "fixture line 7"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "session_id": "sb1",
+      "acceptable": null,
+      "failures": [],
+      "notes": "pending"
+    }
+  ]
+}

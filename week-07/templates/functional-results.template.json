@@ -1,0 +1,18 @@
+{
+  "schema": "week07-functional/1",
+  "_note": "TEMPLATE. An evaluator records one entry per complete framing session after reading its saved evidence. acceptable: true, false or null (not yet judged). No scoring formula.",
+  "results": [],
+  "_entry_shape": {
+    "session_id": "<12-character session id>",
+    "acceptable": null,
+    "failures": [
+      {
+        "type": "<failure type>",
+        "material": true,
+        "human_handling": false,
+        "evidence": "<log line, file or quotation>"
+      }
+    ],
+    "notes": ""
+  }
+}

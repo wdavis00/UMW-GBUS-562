@@ -1,0 +1,15 @@
+{
+  "schema": "week07-prices/1",
+  "_note": "TEMPLATE. Empty on purpose. Fill each entry only from a current authoritative price source, recording the source and the date checked. Remove this note when filled.",
+  "synthetic": false,
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "prices": [],
+  "_entry_shape": {
+    "model": "<exact model id>",
+    "input": "<price as a string>",
+    "output": "<price as a string>",
+    "source": "<URL or document>",
+    "checked": "<YYYY-MM-DD>"
+  }
+}
