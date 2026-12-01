@@ -218,8 +218,21 @@ def check_frame(frame: dict) -> None:
         raise FramingError("invalid", "The Framer returned no next question.")
 
 
+# Filler a model may leave in place of review text. It is matched only against a whole field after trimming
+# its edges, never as a word inside text: "placeholder" is also a quantity basis and may appear in a review.
+FILLER = {"placeholder", "tbd", "todo", "to do", "tba", "lorem ipsum", "xxx"}
+FILLER_EDGES = " \t\r\n\"'`“”‘’[](){}<>*_:;,.!?…-"
+
+
+def is_filler(text: str) -> bool:
+    """Whether a whole field is filler: punctuation only, or one of FILLER once its edges are trimmed."""
+    if not any(ch.isalnum() for ch in text):
+        return True
+    return " ".join(text.strip(FILLER_EDGES).lower().split()) in FILLER
+
+
 def check_review(review: dict) -> None:
-    """Reject a review that is empty where it must not be or has too many evidence items. Never repair it."""
+    """Reject a review that is empty or filler where it must not be, or has too many evidence items. Never repair it."""
     if not review["overall"].strip() or not review["statement_fit"].strip():
         raise FramingError("invalid", "The review is missing its overall assessment or statement fit.")
     if len(review["optional_evidence"]) > MAX_EVIDENCE:
@@ -227,6 +240,8 @@ def check_review(review: dict) -> None:
     texts = review["strengths"] + [v for x in review["limitations"] + review["optional_evidence"] for v in x.values()]
     if not all(text.strip() for text in texts):
         raise FramingError("invalid", "The review has an empty item.")
+    if any(is_filler(text) for text in [review["overall"], review["statement_fit"], *texts]):
+        raise FramingError("invalid", "The review has placeholder text where its content should be.")
 
 
 def identity_words(basis: dict, user_text: str) -> set[str]:
