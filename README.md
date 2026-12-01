@@ -18,5 +18,7 @@ This repository contains materials created for GBUS 562: AI Language Models at t
 6. [week-06](week-06/)
    - Week 6: an evaluation and a code guardrail for the first version of my [capstone](capstone/), an AI problem-framing tool, built with Claude Code. Includes the [test cases](week-06/test-cases.csv), the [evaluation program](week-06/capstone_evaluate.py), and the [saved runs](week-06/runs/).
    - The optional lecture exercise, a service desk assistant, is in [assistant.py](week-06/assistant.py), with source materials in [alder-creek](week-06/alder-creek/).
-7. [capstone](capstone/)
+7. [week-07](week-07/)
+   - Week 7: a cost and speed comparison of two Claude models running my [capstone](capstone/) on its Week 6 test cases, built with Claude Code. Includes the [comparison program](week-07/compare.py), the [prices](week-07/prices.csv), the [run log](week-07/runs/compare.jsonl), and the [write-up](week-07/writeup.md).
+8. [capstone](capstone/)
    - Capstone: an AI problem-framing tool that helps one person turn a concern, idea, or proposed solution into a clear, user-confirmed problem frame, built with Claude Code. Sources for its external MITRE guidance are in [mitre-sources.md](capstone/mitre-sources.md).
