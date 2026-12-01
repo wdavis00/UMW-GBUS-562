@@ -11,7 +11,7 @@ These are the two outputs the tool wrote at the end of one session that the user
 - **Conversation:** the six-turn session first run interactively on 2026-11-25 (canonical log lines 70–75).
 - **Run that produced these files:** 2026-11-26, at commit `975910d`, using `claude-opus-5-5` at medium effort. The tool's own end-of-session code built the frozen problem frame from that conversation and then ran the Independent Review. The two requests are canonical log lines 86 and 87.
 - **Confirmation was simulated.** The script that ran the session supplied the answer "confirm". The tool did the rest exactly as it would for a person typing "confirm".
-- **Product version:** the code and prompts that produced these files have not changed since `975910d`.
+- **Product version:** the prompts that produced these files have not changed since `975910d`. Later code changes added neutral standing labels in the outputs, local recovery, a web interface and stricter review validation, so a run today would label some items differently.
 
 ## How to use them
 
