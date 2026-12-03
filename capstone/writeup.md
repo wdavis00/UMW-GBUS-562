@@ -26,14 +26,14 @@ Who uses it: An independent management consultant, who runs the tool with each n
 Problem: Early problem elicitation and organization take hours of scarce senior consultant time per engagement, and rushed framing lets assumptions and premature solutions into projects, causing later rework.
 Model: claude-opus-5-5
 Prices used: $4.00 per million input tokens and $20.00 per million output tokens (Anthropic standard pricing, checked 2026-12-01).
-Cost per run: $0.0603
+Cost per run: $0.0590
 Monthly volume: 40
-Monthly cost: $2.41
+Monthly cost: $2.36
 
 **How the figures were worked out:**
-- **Cost per run** is the average over all 130 `claude-opus-5-5` lines in `runs/log.jsonl`. Each line counts as one run, and its cost is (input_tokens × $4.00 + output_tokens × $20.00) / 1,000,000. The lines average 6,960.7 input tokens and 1,622.0 output tokens, which gives $0.060283 a run.
+- **Cost per run** is the average over all 150 `claude-opus-5-5` lines in `runs/log.jsonl`. Each line counts as one run, and its cost is (input_tokens × $4.00 + output_tokens × $20.00) / 1,000,000. The lines average 6,704.6 input tokens and 1,609.6 output tokens, which gives $0.059011 a run.
 - **Monthly volume** is illustrative, not measured. It assumes about eight framing exercises a month at roughly five requests each. Longer sessions use more requests.
-- **Monthly cost** is $0.0603 × 40 = $2.412, shown rounded to $2.41.
+- **Monthly cost** is $0.0590 × 40 = $2.36.
 
 ## Example Run
 This is one real request from the tool's run log, pasted unedited: the first turn of a session on the final model. The scenario, a small print shop considering a new printer, is made up.
