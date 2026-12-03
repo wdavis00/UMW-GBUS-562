@@ -25,7 +25,7 @@ The primary user is a consultant who uses the tool with clients at the start of 
 Who uses it: An independent management consultant, who runs the tool with each new client at the start of an engagement, about eight framing exercises a month.
 Problem: Early problem elicitation and organization take hours of scarce senior consultant time per engagement, and rushed framing lets assumptions and premature solutions into projects, causing later rework.
 Model: claude-opus-5-5
-Prices used: $4.00 per million input tokens and $20.00 per million output tokens (Anthropic standard pricing, checked 2026-12-01).
+Prices used: $4.00 per million input tokens and $20.00 per million output tokens (Anthropic standard pricing, checked 2026-12-02).
 Cost per run: $0.0590
 Monthly volume: 40
 Monthly cost: $2.36

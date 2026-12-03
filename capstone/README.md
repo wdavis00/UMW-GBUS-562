@@ -6,7 +6,9 @@ Problem Framer helps a person understand a problem before anyone starts solving 
 ## Demo
 ![How Problem Framer works: progressive framing, the user's confirm or pause decision, the frozen problem frame, the Independent Review, and the two outputs](framer-architecture.png)
 
-**Demo video: not yet recorded. The link will be added here.** The demo will show a short session in the local web interface, from a first concern through the user's confirmation to the finished report and AI handoff.
+**Demo video (narrated, 4 minutes 22 seconds):** [Problem Framer Demo.mp4](https://github.com/wdavis00/UMW-GBUS-562/blob/main/capstone/Problem%20Framer%20Demo.mp4). The file is saved in this folder. On GitHub, select View raw or the download button to play it.
+
+The video shows one real session in the local web interface, run on the final model (`claude-opus-5-5`) with a made-up coffee-shop scenario. It follows the session from the owner's first concern and favored solution, through the Framer's questions and the user's confirmation, to the finished report, the Independent Review and the AI handoff. An AI plays the fictional owner from a fixed set of scenario facts. Waits are shortened and two exchanges are left out for time; nothing else is changed.
 
 Example outputs from a confirmed session with a made-up scenario are in [examples/confirmed-music-school](examples/confirmed-music-school/).
 
