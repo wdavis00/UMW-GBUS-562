@@ -47,3 +47,5 @@ Failed run: 2026-11-26T10:07:01.961-05:00
 What went wrong: When building the end-of-session frame, the Framer treated every field as a complete summary of its own. The statement retold the whole conversation and presented the board's caution as something that had already stood in the way of getting help, though the user had not yet raised the idea with the board. Some relationships described how a fact came up in the conversation instead of how it relates to other facts. The cause was the end-of-session prompt, which gave each field no distinct job and no rule against strengthening what the user said.
 How I fixed it: I revised the end-of-session prompt (`prompts/framer-end.txt`) to give each field a complementary job: say each fact once, never make a summary stronger than its source, describe relationships between facts rather than the path through the conversation, and keep the problem statement to its core. Then I ran the identical conversation again.
 Fixed run: 2026-11-26T10:44:52.701-05:00
+
+Showcase permission: Yes
