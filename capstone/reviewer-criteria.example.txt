@@ -1,0 +1,25 @@
+# reviewer-criteria.example.txt: template for the Independent Review's MITRE guidance
+#
+# Copy this file to MITRE-guidance/reviewer-criteria.txt in the folder that contains this repository
+# (beside the API key file), then fill it in. Full rules: capstone/mitre-sources.md.
+#
+# This template contains no MITRE text. You add it from your own copy of the PDF:
+#   https://itk.mitre.org/wp-content/uploads/2021/01/Problem-Framing-Canvas-Color-Print.pdf
+# MITRE materials remain subject to their own terms; this repository grants no rights to them.
+#
+# How the tool reads this file:
+#   - A line whose first character is # is removed. Every other line is sent to the model, so these
+#     comments can stay. Save as UTF-8 without a byte-order mark.
+#   - This file has no section label. Write each line on one line; join wrapped PDF lines.
+#   - If the file is missing or empty, framing still works but the report has no Independent Review.
+#
+# Copy wording and punctuation exactly. Add no words or explanations of your own.
+# Expected result: 11 lines (the lead-in sentence and ten items).
+#
+# SOURCE: PDF page 2 (TOOL TIPS), the list of problem statements to avoid. Use the PDF's numbering;
+#         the web page shows the same list unnumbered.
+# INSERT, below these comments:
+#   line 1:      the sentence that introduces the numbered list, with no number
+#   lines 2-11:  the ten numbered items, in order, each written as the number, a period, a space and
+#                the item: "1. " through "10. "
+# EXCLUDE: the QUESTION BANK, the HOW and FACILITATION TIPS text, and everything else on the page.

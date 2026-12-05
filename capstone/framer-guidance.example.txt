@@ -1,0 +1,52 @@
+# framer-guidance.example.txt: template for the Framer's MITRE guidance
+#
+# Copy this file to MITRE-guidance/framer-guidance.txt in the folder that contains this repository
+# (beside the API key file), then fill it in from the top down. Full rules: capstone/mitre-sources.md.
+#
+# This template contains no MITRE text. You add it from your own copies of the two sources:
+#   web page: https://itk.mitre.org/toolkit-tools/problem-framing/
+#   PDF:      https://itk.mitre.org/wp-content/uploads/2021/01/Problem-Framing-Canvas-Color-Print.pdf
+# MITRE materials remain subject to their own terms; this repository grants no rights to them.
+#
+# How the tool reads this file:
+#   - A line whose first character is # is removed. Every other line is sent to the model, so these
+#     comments can stay. Save as UTF-8 without a byte-order mark.
+#   - The three label lines below are part of the guidance. Keep them exactly as written.
+#   - Keep one blank line between sections. Write each item on one line; join wrapped PDF lines.
+#   - The tool only checks that something is here. An unfilled copy still loads, so fill every section.
+#
+# Copy wording and punctuation exactly. Add no words, numbers or explanations of your own.
+# Expected result: 3 labels and 15 items (1 + 9 + 5).
+
+How to use (page, Step 3):
+# SOURCE: web page, "How to do it", STEP 3. Not the PDF's "HOW" paragraph, which is worded differently.
+# INSERT: 1 line. The full Step 3 text. No "STEP 3" label, number or bullet.
+# EXCLUDE: Steps 1, 2 and 4.
+
+Canvas questions:
+# SOURCE: PDF page 1 (the canvas). INSERT: 9 lines, in this order, each starting with "- ".
+# Boxes are counted left to right in the Look Inward and Look Outward rows. Take only:
+#   1  Look Inward box 1 (the problem)                   its bold title
+#   2  Look Inward box 1 (the problem)                   the italic prompt at the foot of the box (symptoms)
+#   3  Look Inward box 2 (why not yet solved)            its bold title
+#   4  Look Inward box 3, lower half (assumptions)       its bold title, ending at its question mark
+#   5  Look Inward box 4 (who experiences it)            its bold title
+#   6  Look Inward box 4 (who experiences it)            its first italic prompt (when and where)
+#   7  Look Inward box 4 (who experiences it)            its second italic prompt (consequences)
+#   8  Look Outward box 1 (others who have it)           its bold title, ending at its question mark
+#   9  Look Outward box 2 (those who do not have it)     its bold title, ending at its question mark
+# EXCLUDE everything else on the canvas, including:
+#   - italic hints and examples next to or under the bold titles;
+#   - both checkbox lists, their "other" lines and the line inviting more explanation. These list
+#     possible reasons, and the Framer must not suggest possible causes;
+#   - the other italic prompts (redesigning assumptions, how experiences vary, how others deal with it);
+#   - the second bold heading in Look Outward box 2;
+#   - the upper half of Look Inward box 3, Look Outward boxes 3 and 4, and the Reframe row;
+#   - row labels, the canvas heading and the footer.
+
+Question Bank:
+# SOURCE: PDF page 2 (TOOL TIPS), the numbered QUESTION BANK. Use the PDF's printed numbers.
+# Do NOT count the web page's unnumbered Question Bank list: it gives different questions.
+# INSERT: 5 lines: items 1, 3, 5, 7 and 9, in that order, each starting with "- ", without the number.
+# Copy the whole item, even when it is two questions.
+# EXCLUDE: all other items, and the three unnumbered bullets indented under item 4.
